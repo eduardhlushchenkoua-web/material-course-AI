@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Секреты и локальная конфигурация — НИКОГДА не коммитим
+.env
+.env.*
+*.local
+
+# macOS
+.DS_Store
+
+# Claude Code
+.claude/
+
+# Тестовые артефакты (playwright, скриншоты)
+.playwright-mcp/
+newstack.png

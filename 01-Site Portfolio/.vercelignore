@@ -1,0 +1,2 @@
+# Only the top-level source-image folder — NOT public/img (anchored to root).
+/IMG

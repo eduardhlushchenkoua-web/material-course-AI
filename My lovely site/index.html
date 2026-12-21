@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>VRNas — Immerse Yourself in Virtual Reality</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #0a0a12;
+    --bg-card: #15151f;
+    --text: #ffffff;
+    --muted: #9a9aab;
+    --cyan: #21c8ff;
+    --magenta: #d23bff;
+    --grad: linear-gradient(90deg, #21c8ff 0%, #6f4bff 50%, #d23bff 100%);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ---- background geometry ---- */
+  .hero-section {
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(1100px 600px at 78% 18%, rgba(120, 60, 255, 0.18), transparent 60%),
+      radial-gradient(700px 500px at 60% 40%, rgba(33, 200, 255, 0.10), transparent 60%),
+      var(--bg);
+  }
+
+  .waves {
+    position: absolute;
+    top: -20px;
+    right: -60px;
+    width: 760px;
+    max-width: 70%;
+    opacity: 0.7;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .grid-lines {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(115deg, rgba(255,255,255,0.025) 1px, transparent 1px),
+      linear-gradient(65deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+    background-size: 120px 120px;
+    mask-image: linear-gradient(180deg, rgba(0,0,0,0.6), transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 1132px;
+    margin: 0 auto;
+    padding: 0 24px;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* ---- header ---- */
+  header {
+    padding: 26px 0 0;
+  }
+  .nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-family: 'Sora', sans-serif;
+    font-weight: 700;
+    font-size: 21px;
+    letter-spacing: 0.5px;
+  }
+  .logo img { width: 34px; height: auto; }
+
+  .menu {
+    display: flex;
+    align-items: center;
+    gap: 34px;
+    list-style: none;
+  }
+  .menu a {
+    color: #cfcfda;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+  .menu a:hover { color: #fff; }
+  .menu a.active { color: #fff; font-weight: 600; }
+  .menu .caret { font-size: 10px; opacity: 0.7; margin-left: 3px; }
+
+  .btn-contact {
+    border: 1px solid #2e7df6;
+    background: transparent;
+    color: #fff;
+    padding: 13px 26px;
+    border-radius: 3px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-contact:hover { background: rgba(46,125,246,0.15); }
+
+  /* ---- hero ---- */
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    align-items: center;
+    min-height: 560px;
+    position: relative;
+  }
+
+  .hero-copy { padding: 40px 0 0; }
+  .hero-copy h1 {
+    font-family: 'Sora', sans-serif;
+    font-weight: 700;
+    font-size: 58px;
+    line-height: 1.12;
+    letter-spacing: -0.5px;
+    margin-bottom: 22px;
+  }
+  .hero-copy p.lead {
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.7;
+    max-width: 430px;
+    margin-bottom: 38px;
+  }
+
+  .btn-discover {
+    border: none;
+    background: var(--grad);
+    color: #fff;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 1.5px;
+    padding: 17px 34px;
+    border-radius: 3px;
+    cursor: pointer;
+    box-shadow: 0 12px 30px rgba(120, 60, 255, 0.35);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .btn-discover:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 38px rgba(120, 60, 255, 0.5);
+  }
+
+  .clients {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 56px;
+  }
+  .clients img { height: 48px; width: auto; }
+  .clients .stat {
+    font-size: 15px;
+    color: #d9d9e2;
+  }
+  .clients .stat b {
+    color: #fff;
+    border-bottom: 1px solid #fff;
+    padding-bottom: 1px;
+  }
+
+  /* ---- hero image ---- */
+  .hero-photo {
+    position: relative;
+    height: 100%;
+    display: flex;
+    justify-content: flex-end;
+    align-items: flex-end;
+  }
+  .hero-photo img.person {
+    width: 112%;
+    max-width: 640px;
+    height: auto;
+    filter: drop-shadow(0 0 60px rgba(120,70,255,0.35));
+    margin-right: -40px;
+  }
+
+  /* video thumb floating */
+  .video-thumb {
+    position: absolute;
+    left: 33%;
+    bottom: 56px;
+    z-index: 4;
+  }
+  .video-thumb img {
+    width: 196px;
+    height: auto;
+    border-radius: 6px;
+    cursor: pointer;
+    box-shadow: 0 14px 40px rgba(0,0,0,0.5);
+    transition: transform 0.2s;
+  }
+  .video-thumb img:hover { transform: scale(1.03); }
+
+  /* ---- features bar ---- */
+  .features {
+    background: rgba(24, 24, 34, 0.85);
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 10px;
+    margin: -10px auto 70px;
+    padding: 46px 48px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 56px;
+    position: relative;
+    z-index: 3;
+    backdrop-filter: blur(6px);
+  }
+  .feature .icon { height: 46px; margin-bottom: 20px; }
+  .feature h3 {
+    font-family: 'Sora', sans-serif;
+    font-weight: 600;
+    font-size: 21px;
+    margin-bottom: 14px;
+  }
+  .feature p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  /* ---- responsive ---- */
+  @media (max-width: 900px) {
+    .menu, .btn-contact { display: none; }
+    .hero-grid { grid-template-columns: 1fr; min-height: auto; }
+    .hero-copy h1 { font-size: 42px; }
+    .hero-photo { justify-content: center; margin-top: 20px; }
+    .hero-photo img.person { margin-right: 0; width: 90%; }
+    .video-thumb { position: static; transform: none; margin: -50px auto 0; text-align: center; }
+    .features { grid-template-columns: 1fr; gap: 36px; padding: 34px; }
+  }
+</style>
+</head>
+<body>
+  <section class="hero-section">
+    <img class="waves" src="assets/waves.png" alt="" />
+    <div class="grid-lines"></div>
+
+    <div class="container">
+      <!-- HEADER -->
+      <header>
+        <nav class="nav">
+          <div class="logo">
+            <img src="assets/logo.png" alt="VRNas logo" />
+            <span>VRNas</span>
+          </div>
+          <ul class="menu">
+            <li><a href="#" class="active">Home</a></li>
+            <li><a href="#">About us</a></li>
+            <li><a href="#">Service</a></li>
+            <li><a href="#">Page<span class="caret">▾</span></a></li>
+            <li><a href="#">Blog<span class="caret">▾</span></a></li>
+          </ul>
+          <button class="btn-contact">Contact us</button>
+        </nav>
+      </header>
+
+      <!-- HERO -->
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <h1>Immerse Yourself<br />in Virtual Reality</h1>
+          <p class="lead">Experience Unforgettable Events in VR. Bring your events to life like never before with our VR services</p>
+          <button class="btn-discover">DISCOVER MORE</button>
+
+          <div class="clients">
+            <img src="assets/clients.png" alt="Happy clients" />
+            <div class="stat"><b>32k+</b> Happy Client</div>
+          </div>
+        </div>
+
+        <div class="hero-photo">
+          <img class="person" src="assets/hero.png" alt="Person wearing VR headset" />
+        </div>
+
+        <div class="video-thumb">
+          <img src="assets/video.png" alt="Watch video" />
+        </div>
+      </div>
+
+      <!-- FEATURES -->
+      <div class="features">
+        <div class="feature">
+          <img class="icon" src="assets/icon-expertise.png" alt="" />
+          <h3>Expertise</h3>
+          <p>Our team consists of experienced VR developers, designers, and technicians who have a passion for VR and a commitment to delivering quality work and give the best service</p>
+        </div>
+        <div class="feature">
+          <img class="icon" src="assets/icon-customization.png" alt="" />
+          <h3>Customization</h3>
+          <p>Every client is unique, and we believe every VR experience should be too. We'll work with you to create a customized solution that meets your specific needs and goals</p>
+        </div>
+        <div class="feature">
+          <img class="icon" src="assets/icon-service.png" alt="" />
+          <h3>Service</h3>
+          <p>We believe in providing exceptional customer service, from initial consultation to final delivery. Our goal is to ensure you're satisfied with every aspect of your VR experience.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</body>
+</html>

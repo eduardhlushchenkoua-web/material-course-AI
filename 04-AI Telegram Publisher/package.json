@@ -1,0 +1,27 @@
+{
+  "name": "ai-telegram-publisher",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "AI-агент, который пишет посты для Telegram: ресёрч + копирайтер (+ обложка, правки, Judge, лимит)",
+  "scripts": {
+    "dev": "tsx watch src/dev.ts",
+    "start": "tsx src/dev.ts",
+    "typecheck": "tsc --noEmit",
+    "set-webhook": "tsx scripts/set-webhook.ts",
+    "delete-webhook": "tsx scripts/delete-webhook.ts"
+  },
+  "dependencies": {
+    "@google/genai": "^2.10.0",
+    "@upstash/redis": "^1.38.0",
+    "@vercel/functions": "^3.7.5",
+    "grammy": "^1.44.0",
+    "openai": "^6.45.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.7.0",
+    "dotenv": "^16.4.5",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  }
+}

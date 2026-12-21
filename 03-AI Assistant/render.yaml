@@ -1,0 +1,53 @@
+# Render Blueprint для «Гараж 24» — AI-консультант.
+# Render → New → Blueprint → выбрать этот репозиторий.
+# Секретные env-переменные (sync: false) задаются вручную в панели Render.
+services:
+  - type: web
+    name: garage24-ai-assistant
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python server.py
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.7"
+      # Чтобы print() из приложения сразу попадал в логи Render (без буфера):
+      - key: PYTHONUNBUFFERED
+        value: "1"
+      # Контейнер Render стартует с ASCII-локалью → кириллица в теле запроса
+      # к Supabase падала с UnicodeEncodeError. Форсируем UTF-8 для Python.
+      - key: PYTHONUTF8
+        value: "1"
+      - key: LANG
+        value: "C.UTF-8"
+      # Секреты — вводятся в панели Render, в репозиторий НЕ попадают:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_KEY
+        sync: false
+      # Telegram-уведомления о заявках (опционально):
+      - key: TELEGRAM_TOKEN
+        sync: false
+      - key: CHAT_ID
+        sync: false
+      # Email-подтверждение клиенту.
+      # На Render исходящий SMTP заблокирован → используем HTTP API.
+      # Основной провайдер — SendGrid (Brevo как альтернатива):
+      - key: SENDGRID_API_KEY
+        sync: false
+      - key: MAIL_FROM        # подтверждённый Single Sender в SendGrid
+        sync: false
+      - key: BREVO_API_KEY    # альтернатива SendGrid (не обязателен)
+        sync: false
+      # SMTP — запасной путь для НЕ-Render хостингов (на Render не работает):
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_PORT
+        sync: false
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASSWORD
+        sync: false
+    # PORT Render проставляет автоматически — app.py его читает из env.
